@@ -27,6 +27,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_no: string
           amount?: number
@@ -76,6 +77,7 @@ export type Database = {
           rs_500: number | null
           total_cash: number | null
         }
+        ComputedFields: never
         Insert: {
           cashier_group: Database["public"]["Enums"]["cashier_group"]
           coins?: number | null
@@ -88,7 +90,7 @@ export type Database = {
           rs_200?: number | null
           rs_50?: number | null
           rs_500?: number | null
-          total_cash?: number | null
+          total_cash?: never
         }
         Update: {
           cashier_group?: Database["public"]["Enums"]["cashier_group"]
@@ -102,7 +104,7 @@ export type Database = {
           rs_200?: number | null
           rs_50?: number | null
           rs_500?: number | null
-          total_cash?: number | null
+          total_cash?: never
         }
         Relationships: [
           {
@@ -132,6 +134,7 @@ export type Database = {
           supervisor_password: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cashier_group_count?: number
           contact_phone?: string | null
@@ -178,6 +181,7 @@ export type Database = {
           job: string | null
           shift: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           daily_sales_id?: string | null
@@ -227,6 +231,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           company_id: string
@@ -274,6 +279,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           bill_number?: string | null
@@ -313,6 +319,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           bill_number?: string | null
@@ -350,6 +357,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -388,6 +396,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string | null
@@ -425,6 +434,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           bill_date: string
@@ -468,6 +478,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           id?: string
@@ -510,6 +521,7 @@ export type Database = {
           waste: number | null
           yesterday_reading: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           daily_sales_id?: string | null
@@ -565,6 +577,7 @@ export type Database = {
           phone_pay: number | null
           ubi: number | null
         }
+        ComputedFields: never
         Insert: {
           bharat_fleet_card?: number | null
           cash_on_hand?: number | null
@@ -611,6 +624,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email?: string | null
@@ -640,6 +654,7 @@ export type Database = {
           sales_amount: number | null
           sales_litres: number | null
         }
+        ComputedFields: never
         Insert: {
           closing_reading: number
           created_at?: string | null
@@ -649,8 +664,8 @@ export type Database = {
           price_per_litre: number
           pump_number: number
           pump_type: Database["public"]["Enums"]["pump_type"]
-          sales_amount?: number | null
-          sales_litres?: number | null
+          sales_amount?: never
+          sales_litres?: never
         }
         Update: {
           closing_reading?: number
@@ -661,8 +676,8 @@ export type Database = {
           price_per_litre?: number
           pump_number?: number
           pump_type?: Database["public"]["Enums"]["pump_type"]
-          sales_amount?: number | null
-          sales_litres?: number | null
+          sales_amount?: never
+          sales_litres?: never
         }
         Relationships: [
           {
@@ -682,6 +697,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string | null
@@ -716,6 +732,7 @@ export type Database = {
           price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           count?: number
@@ -774,6 +791,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string | null
@@ -849,6 +867,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -878,6 +897,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -898,7 +918,7 @@ export type Database = {
     }
     Functions: {
       get_my_company: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           cashier_group_count: number
           contact_phone: string
@@ -926,9 +946,12 @@ export type Database = {
         }
         Returns: boolean
       }
-      user_company_id: { Args: never; Returns: string }
-      user_has_elevated_role: { Args: never; Returns: boolean }
-      user_is_proprietor: { Args: never; Returns: boolean }
+      user_company_id: { Args: Record<PropertyKey, never>; Returns: string }
+      user_has_elevated_role: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      user_is_proprietor: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "Proprietor" | "Supervisor"
